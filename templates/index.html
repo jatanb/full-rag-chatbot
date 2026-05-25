@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} — HR Policy Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <span class="logo-dot"></span>
+                <span>HRBot</span>
+            </div>
+            <div class="nav-links">
+                <a href="#how">How it works</a>
+                <a href="#demo">Demo</a>
+                <a href="https://ragchatbot10295647.streamlit.app/" class="nav-cta">Open Chatbot →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="grid-overlay"></div>
+        </div>
+        <div class="hero-inner">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Powered by Gemini + RAG
+            </div>
+            <h1 class="hero-title">
+                Your HR Policies,<br>
+                <em>Answered Instantly</em>
+            </h1>
+            <p class="hero-sub">
+                Stop scrolling through 200-page handbooks. Ask any HR question
+                in plain English and get accurate answers in seconds — directly
+                from your company's own policy documents.
+            </p>
+            <div class="hero-actions">
+                <a href="https://ragchatbot10295647.streamlit.app/" class="btn-primary">
+                    Ask a Question
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#how" class="btn-ghost">See how it works</a>
+            </div>
+
+            <!-- Floating question cards -->
+            <div class="floating-cards">
+                {% for q in sample_questions %}
+                <div class="fcard fcard-{{ loop.index }}">
+                    <span class="fcard-icon">💬</span>
+                    {{ q }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="container">
+            {% for stat in stats %}
+            <div class="stat-item">
+                <div class="stat-number">{{ stat.number }}</div>
+                <div class="stat-label">{{ stat.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+        <div class="container">
+            <div class="section-tag">Process</div>
+            <h2 class="section-title">How it works</h2>
+            <h2>Step 1 — Upload Your Documents
+Upload any PDF, Word or text files containing
+your company policies, manuals or any content
+you want your chatbot to know about.<br><br>
+
+Step 2 — AI Processes Your Content
+Our system automatically reads your documents,
+breaks them into smart chunks and converts them
+into AI-readable vectors using semantic embeddings.<br><br>
+
+Step 3 — Knowledge Base is Built
+All processed content is stored in a lightning-fast
+FAISS vector database — ready to be searched in
+milliseconds by your personal chatbot.<br><br>
+
+Step 4 — Your Chatbot is Ready
+Ask any question in plain English. The AI finds
+the most relevant sections from your documents
+and Gemini generates a clear, accurate answer
+in seconds.</h2>
+            <div class="steps">
+                {% for step in steps %}
+                <div class="step">
+                    <div class="step-num">{{ loop.index }}</div>
+                    <div class="step-body">
+                        <h3>{{ step.title }}</h3>
+                        <p>{{ step.desc }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO CHAT -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <div class="section-tag">Live Demo</div>
+            <h2 class="section-title">See it in action</h2>
+            <div class="chat-window">
+                <div class="chat-header">
+                    <div class="chat-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="chat-title">HR Policy Assistant</span>
+                    <span class="chat-status">
+                        <span class="status-dot"></span> Online
+                    </span>
+                </div>
+                <div class="chat-body" id="chatBody">
+                    <div class="chat-msg bot">
+                        <div class="msg-avatar">🤖</div>
+                        <div class="msg-bubble">
+                            Hello! I'm your HR Policy Assistant. Ask me anything about company policies, leaves, benefits or procedures.
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-row">
+                    <input
+                        type="text"
+                        id="demoInput"
+                        placeholder="Ask about leave policy, WFH rules..."
+                        autocomplete="off"
+                    />
+                    <button id="demoSend" onclick="sendDemo()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-orb"></div>
+                <h2>Ready to save hours every week?</h2>
+                <p>Let your employees find answers themselves — instantly.</p>
+                <a href="https://ragchatbot10295647.streamlit.app/" class="btn-primary btn-large">
+                    Launch HR Chatbot
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-left">
+                <div class="nav-logo">
+                    <span class="logo-dot"></span>
+                    <span>HRBot</span>
+                </div>
+                <p>Built with LangChain · Gemini · FAISS · Flask</p>
+            </div>
+            <div class="footer-right">
+                <span>RAG Chatbot Project</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
